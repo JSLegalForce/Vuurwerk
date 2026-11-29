@@ -982,4 +982,14 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 - Bronnen gecontroleerd aan de hand van de oorspronkelijke documenten: Politiewet 2012, art. 3; Stcrt. 2026, 10221 (wijziging Beleidsregels, bijlage L); Handhavingsplan jaarwisseling, maart 2026 (p. 24, § 7.2, en p. 29, § 7.4, actie 3); Stb. 2026, 168, NvT § 6.4.2. Afwijkingen van de aangeleverde tekst: de vindplaats in het Handhavingsplan is gepreciseerd (de boa-passage staat op p. 29, niet op p. 24) en ‘2026’ is uit de documenttitel gehaald. Aanvulling na controle door ChatGPT: VNG – Handelingskader vuurwerk Boa Domein I, 12 november 2026, p. 2 (hoofdstuk 1, Inleiding) is door Jan/ChatGPT geverifieerd aan het originele document en als vijfde bron toegevoegd; de zin over kleinschalig bezit en gebruik verwijst nu naar de NvT bij het Besluit veilige jaarwisseling én het VNG-handelingskader.
 - Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); juiste antwoord (na aanvulling opnieuw getest) bij zeven antwoordvolgordes (op A, B, C en D) opgeslagen als index 3 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en vijf bronnen; lopende en afgeronde toets naast `main` identiek; certificaat bij 100% wel en bij 75% niet beschikbaar (18 oefenvraagantwoorden), gelijk aan `main`; launcher opent de live cursus; geen scriptfouten.
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Gecontroleerd: ChatGPT heeft PR #192 zelfstandig beoordeeld en akkoord gegeven; daarna is alleen de VNG-aanvulling doorgevoerd en opnieuw getest.
+
+Gemerged: PR #192 op 29 november 2026 na akkoord van Jan (merge-commit `ea6dcb42aefd7fc039dbfd8348516d531063c21c`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+- Live gelijk aan `main` (bytevergelijking `index.html`).
+- Live getest met testgegevens: weergave op 1440, 820 en 390 px zonder horizontaal scrollen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 3 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg en vijf bronnen; lopende toets afgerond (38%) en afgeronde toets (13%) correct; certificaat bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+- Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
+
+Aandachtspunt bijgewerkt: positie 14 heeft nu een bronvermelding; posities 0, 2, 3, 4 en 9 hebben nog steeds geen regel ‘Bronnen:’ (ongewijzigde bestaande inhoud).
