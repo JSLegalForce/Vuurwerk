@@ -993,3 +993,14 @@ Status: **Gemerged en live gecontroleerd op 29 november 2026.**
 - Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
 
 Aandachtspunt bijgewerkt: positie 14 heeft nu een bronvermelding; posities 0, 2, 3, 4 en 9 hebben nog steeds geen regel ‘Bronnen:’ (ongewijzigde bestaande inhoud).
+
+### Eindtoets – Vraag ‘Bij een controle zie je in een doos meerdere mortierbommen (shells) met de aanduiding ‘F4’. …’ – juiste antwoord, toelichting, bronnen en afbeelding
+
+Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één keer voor; index 6 in `eindtoets`). Juiste antwoordindex vóór en na: 1.
+
+- Alleen gewijzigd: `opties[1]` (het juiste antwoord, nu met ‘Volgens het VNG-handelingskader schakel je de politie in en draag je de zaak over.’), `uitleg` (‘Waarom?’, ‘Meer uitleg’ over overdracht aan de politie, COV-beoordeling en taakstelling versus bevoegdheid, Onthoud, en vijf bronnen in het bestaande uitklapblok), `foto` en `fotoAlt`. Vraag, thema, klasse (`ex-f4`), casus, de drie onjuiste antwoorden, volgorde, score, slaaggrens (80%), opslag, certificaat, CSS en `app.js` ongewijzigd; automatische vergelijking vóór/na: alleen deze vier velden verschillen.
+- Nieuwe afbeelding `assets/images/eind-f4-bestelbus.webp?v=vw261129c`: de afzonderlijk aangeleverde originele afbeelding (mannelijke boa bij een geopende bestelbus met een doos mortierbommen met F4-aanduiding), zonder uitsnede of bewerking omgezet naar WebP (1536 × 1024 px, 184 kB, kwaliteit 88). De oude afbeelding `eind-f4-professioneel.webp` blijft vooralsnog in de repository staan.
+- Bronnen gecontroleerd: art. 9.2.2.1a Wm (verbod bezit en gebruik F2/F3) en art. 1a WED (noemt art. 9.2.2.1a Wm) op wetten.overheid.nl; Vuurwerkbesluit (definitie professioneel vuurwerk, o.a. categorie F4); Regeling domeinlijsten, Domein I, conform eerdere controle (PR #190). VNG – Handelingskader vuurwerk Boa Domein I, 12 november 2026, p. 6 en 9: door ChatGPT geverifieerd aan het aangeleverde originele document.
+- Getest met testgegevens: weergave en afbeelding op 1440, 820 en 390 px (volledig zichtbaar, niet uitgerekt, geen horizontaal scrollen); afbeelding met nieuwe cacheversie laadt (200, image/webp); vraag verschijnt op wisselende posities bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A, B, C en D) opgeslagen als index 1 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en vijf bronnen; lopende en afgeronde toets naast `main` identiek; certificaat bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+
+Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
