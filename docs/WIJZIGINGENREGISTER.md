@@ -1023,4 +1023,12 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 
 Na controle door ChatGPT op verzoek aangepast binnen dezelfde PR: formulering juiste antwoord (contact met en KVI aan de hulpofficier van justitie) en bronvermelding art. 116 Sv (‘leden 1 en 2 – Beslagbeslissing en afstand doen’); daarna alle tests opnieuw uitgevoerd met hetzelfde resultaat.
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Gecontroleerd: ChatGPT heeft PR #196 zelfstandig beoordeeld en na de twee verbeteringen akkoord gegeven.
+
+Gemerged: PR #196 op 29 november 2026 na akkoord van Jan (merge-commit `2e76eb1d16dd44e5d9fc6fb64183e12320e66e7b`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+- Live gelijk aan `main` (bytevergelijking `index.html`). Vraag via exacte vraagtekst gevonden: interne positie 12, juiste antwoordindex 0; 16 vragen.
+- Live getest met testgegevens: weergave op 1440, 820 en 390 px zonder horizontaal scrollen en met het juiste antwoord volledig zichtbaar; vraag op wisselende posities en juiste antwoord op wisselende letters bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 0 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg en vier bronnen (art. 116 Sv als ‘leden 1 en 2 – Beslagbeslissing en afstand doen’); lopende toets (afgerond 31%) en afgeronde toets (13%) identiek aan de versie vóór de merge; certificaat met volledig testprofiel (18 antwoorden) bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+- Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
