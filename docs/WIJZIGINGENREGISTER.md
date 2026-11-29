@@ -1047,4 +1047,14 @@ Na controle door ChatGPT op verzoek van Jan aangepast binnen dezelfde PR (ruimte
 - `uitleg`: landelijk uitgangspunt bij F3 (contact leggen met de politie en de zaak overdragen) expliciet benoemd; passage over lokale context en werkafspraken uitgebreid (samenwerking, overdracht en verdere afhandeling; praktische uitvoering van het landelijke uitgangspunt; lokale afspraken verruimen de wettelijke opsporingsbevoegdheden niet); VNG-bron nu ‘pagina 2, 4 (paragraaf 2.4), 6, 8 en 9’. Overige feedback en bronnen ongewijzigd.
 - Vergelijking met `main`: alleen `vraag`, `opties[2]` en `uitleg` van index 0 verschillen. Alle tests opnieuw uitgevoerd met hetzelfde resultaat (o.a. index 2 bij zeven antwoordvolgordes, wisselende posities, nabespreking met vijf bronnen, 1440/820/390 px, lopende en afgeronde toets identiek aan `main`, certificaat 100%/75%, launcher, geen scriptfouten).
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Gecontroleerd: ChatGPT heeft PR #198 zelfstandig beoordeeld; na de aanvullende wijzigingen akkoord van Jan.
+
+Gemerged: PR #198 op 29 november 2026 na akkoord van Jan (merge-commit `27072a0278814c29ed7a311b50b734113840b8cf`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+- Live gelijk aan `main` (bytevergelijking `index.html`). Vraag via de nieuwe exacte vraagtekst gevonden: één keer, interne positie 0, juiste antwoordindex 2; 16 vragen.
+- Live getest met testgegevens: weergave op 1440, 820 en 390 px zonder horizontaal scrollen en met het juiste antwoord volledig zichtbaar; afbeelding ongewijzigd; vraag op wisselende posities en juiste antwoord op wisselende letters bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 2 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg en vijf bronnen; lopende toets (afgerond 44%) en afgeronde toets (13%) identiek aan de versie vóór de merge; certificaat met volledig testprofiel (18 antwoorden) bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+- Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
+
+Aandachtspunt (niet gewijzigd): de afbeelding toont een boa die de doos F3-vuurwerk vasthoudt; op verzoek vooralsnog ongewijzigd.
