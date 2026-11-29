@@ -1269,3 +1269,49 @@ Datum: 29 november 2026. Aanleiding: definitieve afrondingsopdracht van Jan (pun
 **Tipkader op mobiel (P3-3), `assets/soorten.css`.** Op schermen tot 760 px kreeg het tipkader bij hoofdstuk 3, oefenvraag 3 (`.pk-v4 > .pk-tip`) dezelfde negatieve marge als de kaders in de ingesprongen feedbackkolom, terwijl het daar niet in staat. Daardoor viel het 24 px links buiten beeld. Deze ene regel in de mobiele mediaquery zet die marge terug op 0. Gemeten in Chromium, Firefox en WebKit op 360, 390 en 430 px: het kader begint nu binnen de kaart (x = 28 px), zonder horizontaal scrollen. Tablet en desktop zijn ongewijzigd.
 
 Cacheversies: `app.js?v=vw261129l` en `soorten.css?v=vw261129a`.
+
+## Definitieve afronding en live eindcontrole – 29 november 2026
+
+**Definitieve juridische peildatum: 29 november 2026.** Cursus (footer, ‘Goed om te weten’, certificaat) en launcher tonen dezelfde peildatum.
+
+**Gemergede pull requests (alle op 29 november 2026).**
+
+| PR | Inhoud | Mergecommit |
+|---|---|---|
+| Vuurwerk #210 | Juridische peildatum 29 november 2026 | `99acc65` |
+| Vuurwerk-launcher #4 | Peildatum op de launcher | `96a2f4f` |
+| Vuurwerk #211 | Proces-verbaal (feitcodes, erratum 1 december 2026), ontheffingen (toezicht/opsporing, P2-2), F3-afhandeling (P3-5), Sr-links (P3-4) | `241a428` |
+| Vuurwerk #212 | Certificaatdatum en -peildatum vastleggen (P3-2), tipkader op mobiel (P3-3) | `4e656a1` |
+
+**Publicatie.**
+- Alle 137 gepubliceerde bestanden van de cursus (`index.html`, `assets/`) zijn byte-voor-byte gelijk aan main `4e656a1`.
+- `index.html` en `README.md` van de launcher zijn gelijk aan main `96a2f4f`.
+- Cacheversies live: `app.js` vw261129l, `soorten.css` vw261129a, `app.css` vw260924a, `responsive.css` vw260925r.
+- Er staan geen pull requests meer open in beide repositories.
+
+**Live eindcontrole (https://jslegalforce.github.io/Vuurwerk/, uitsluitend fictieve testprofielen).**
+
+| Onderdeel | Uitvoering | Resultaat |
+|---|---|---|
+| Launcher | Direct en in een iframe; Chromium, Firefox en WebKit; 1440 en 390 px | 9/9 groen; laadt `vw261129l`; starten en hervatten werken |
+| Volledige doorloop | 3 browsers × 1280, 820 en 390 px | 9/9 groen: 62 stappen (18 oefenvragen), 16 eindtoetsvragen, 81% geslaagd, certificaat met peildatum 29 november 2026, PDF-print aangeroepen, 0 fouten |
+| Regressie T1–T11 | 3 browsers × 3 formaten | 9/9 groen, 0 JS-fouten. Omvat: Terug naar start/Verdergaan, lopende eindtoets, oefenvragen afronden, resultaten en certificaatnummers, oudere opslag (v17–v40), opnieuw beginnen, herkansen |
+| Aanvullend | 3 browsers | Groen: lege en gedeeltelijk beantwoorde eindtoets, meerdere tabbladen, waarschuwing bij opnieuw beginnen |
+| Certificaat (nieuw) | 3 browsers | Groen: datum en peildatum vastgelegd; bij heropenen op een latere dag ongewijzigd; bestaande certificaten en `oudCert` ongewijzigd met behoud van nummer; herkansen |
+| Husselen, score en slaaggrens | — | Groen: 20.000 husselingen zonder fout; 12/12 unieke toetsen; 12/16 = 75% niet geslaagd; 13/16 = 81% geslaagd; certificaatvoorwaarden correct |
+| Tekst op alle schermen | WebKit, 390 px | Peildatum 29 november 2026 op alle 75 plekken; geen ‘16 november 2026’, ‘Naar verwachting’ of ‘uitgave’ meer; nieuwe teksten aanwezig |
+| Layout | Chromium 1440 en 390 px; Firefox en WebKit 390 px | Geen overloop, afknippen of horizontaal scrollen |
+| Afbeeldingen | 3 browsers | Geen ontbrekende afbeeldingen of alt-teksten; geen netwerkfouten |
+
+**Geaccepteerde restrisico’s en beperkingen.**
+- Bij vrijwel gelijktijdige klikken in twee tabbladen kan de laatste klik van één tabblad verloren gaan. Antwoorden blijven behouden.
+- Caching van GitHub Pages: tot ongeveer 10 minuten na publicatie kan de vorige versie nog worden geladen. Tabbladen die al openstonden, krijgen nieuwe bescherming pas na herladen.
+- Certificaten die vóór PR #212 zijn behaald, en `oudCert`, tonen nog de datum van bekijken en de actuele peildatum. De oorspronkelijke waarden zijn technisch niet te achterhalen. Nummers, scores en namen blijven behouden.
+- De feitcodes uit Erratum 4 dragen de datum 1 december 2026. De cursus vermeldt dat en laat de cursist controleren welke feitcodes op het moment van optreden gelden.
+
+**Niet getest (externe systemen).**
+- wetten.overheid.nl is alleen bereikbaar via de gekoppelde Chrome-sessie en reageerde daar wisselend. Gecontroleerd en correct: Sr art. 302, 350 en 424 en Awb art. 5:11. Art. 45, 77e en 300 gaven in die sessie op dat moment een fout of de versie van 2012, ook bij een expliciet versiepad. Dat ligt aan de website zelf.
+- De externe leeromgeving van gemeenten is niet getest; de iframe-inbedding is lokaal nagebootst.
+- Het daadwerkelijk opslaan als PDF via de printdialoog van een echte browser is niet getest. De printfunctie wordt wel aangeroepen en de printweergave is gecontroleerd.
+
+**Eindoordeel: GROEN.** Alle noodzakelijke wijzigingen zijn gemerged en live, en alle essentiële tests zijn geslaagd. Er zijn geen kritieke of belangrijke openstaande problemen.
