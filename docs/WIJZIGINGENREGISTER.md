@@ -1106,4 +1106,12 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 - Bronnen gecontroleerd op wetten.overheid.nl: Regeling domeinlijsten boa (geldend vanaf 8 september 2026), Domein I, onderdeel 9: ‘Artikel 9.2.2.1a Wet Milieubeheer juncto artikel 1a Wet op de economische delicten’; het Vuurwerkbesluit komt in Domein I niet voor, dus art. 1.2.2 (professioneel vuurwerk) en art. 1.2.5 (vervoer/handelingen Wet vervoer gevaarlijke stoffen) vallen er niet onder. Art. 9.2.2.1a lid 1 Wm (verbod bezit en gebruik F2/F3), art. 1a WED (noemt art. 9.2.2.1a Wm) en art. 152 Sv (proces-verbaal) gecontroleerd. VNG-handelingskader (p. 2, 4 (§ 2.4), 6, 8 en 9): bronvermelding overgenomen van de eerder door ChatGPT geverifieerde en in PR #198 goedgekeurde vermelding; het document is niet openbaar raadpleegbaar.
 - Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); vraag op wisselende posities bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A, B, C en D) opgeslagen als index 0 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en zes bronnen; lopende en afgeronde toets naast `main` identiek; certificaat met volledig testprofiel bij 100% wel en bij 75% niet beschikbaar; launcher opent de live cursus; geen scriptfouten.
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Gecontroleerd: ChatGPT heeft PR #204 zelfstandig beoordeeld en akkoord gegeven; geen verdere aanpassingen.
+
+Gemerged: PR #204 op 29 november 2026 na akkoord van Jan (merge-commit `d92f9c54c96b4c613d4b84fddf49880c0a268c33`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+- Live gelijk aan `main` (bytevergelijking `index.html`). Vraag via exacte vraagtekst gevonden: één keer, interne positie 7, juiste antwoordindex 0; alleen `uitleg` verschilt van de versie vóór de merge; overige 15 vragen identiek; 16 vragen.
+- Live getest met testgegevens: weergave op 1440, 820 en 390 px zonder horizontaal scrollen; vraag op wisselende posities en juiste antwoord op wisselende letters bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 0 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg en zes bronnen; lopende toets (afgerond 31%) en afgeronde toets (13%) identiek aan de versie vóór de merge; certificaat met volledig testprofiel (18 antwoorden) bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+- Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
