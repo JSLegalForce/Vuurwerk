@@ -1191,3 +1191,32 @@ Status: **Gemerged en live** — PR #208 gemerged op 29 november 2026 (mergecomm
 - Tabbladen die al openstonden met de vorige productieversie krijgen de bescherming tussen tabbladen pas na herladen.
 
 Hiermee is deze technische verbeterfase afgesloten.
+
+### Juridische peildatum – 16 november 2026 → 29 november 2026
+
+Datum: 29 november 2026. Aanleiding: opdracht van Jan om de juridische peildatum van de hele e-learning op 29 november 2026 te zetten. Uitsluitend de actuele peildatum gewijzigd; geen algemene zoek-en-vervangactie op datums.
+
+**Inventarisatie (broncode en weergegeven e-learning).** De actuele peildatum staat op deze plaatsen:
+- `index.html`, centrale cursusdata: `"peildatum":"16 november 2026"`. Deze waarde wordt gebruikt in de footer van elk scherm en op het certificaat (ook bij het eerder behaalde certificaat uit een oudere versie, `oudCert`).
+- `assets/app.js`, ‘Goed om te weten’: de kaart ‘Nieuwe ontwikkelingen’ (‘met als juridische peildatum 16 november 2026’) en de regel ‘Juridische peildatum: 16 november 2026’ onderaan de pagina.
+- Launcher (`JSLegalForce/Vuurwerk-launcher`, aparte repository): `index.html` (‘Juridische peildatum: 16 november 2026’) en de onderhoudsnotitie in `README.md` (‘nu 12 oktober 2026’). Deze wijziging loopt via een aparte pull request in die repository.
+
+In de introductie, de hoofdstukken, de theoriepagina’s, de oefenvragen, de eindtoetsvragen, de feedback en de metadata (`<title>`, `<meta>`) staat geen peildatum.
+
+**Gewijzigd.**
+- `index.html`: `peildatum` 16 november 2026 → 29 november 2026; cacheversie `app.js?v=vw261129i` → `vw261129j`.
+- `assets/app.js`: twee vermeldingen op ‘Goed om te weten’ 16 november 2026 → 29 november 2026.
+
+**Bewust ongewijzigd.**
+- Juridische datums: inwerkingtreding (onder meer 1 augustus 2026, Stb. 2026, 169), datums van Staatsbladen en Staatscouranten, de OM-richtlijn van 3 november 2026, het VNG-handelingskader van 12 november 2026 en Erratum 4 Feitenboekje 2026 (1 december 2026).
+- De datum in de praktijkcasus (proces-verbaal, 21 november 2026).
+- Historische documenten met de toen geldende peildatum 12 oktober 2026: `docs/OPLEVERING.md`, `docs/BEELDPLAN.md` en `CLAUDE-RAPPORT.md` (momentopnames van 23 september 2026). Ook de historische vermeldingen in dit register blijven staan.
+- Opslagsleutel, opslagstructuur en v40; geen migratie.
+
+**Gerapporteerd, niet zelfstandig gewijzigd (vanuit peildatum 29 november 2026).**
+- Erratum 4 Feitenboekje 2026 heeft als kop ‘erratum 1 december 2026’. Het staat op 29 november 2026 al op om.nl. De cursus vermeldt de nieuwe feitcodes (H163c, H164a, H163d, H164d, H171a–c, H172) met ‘Feitcodes: erratum 1 december 2026’. Gebruikelijk is dat de datum van een erratum ook de ingangsdatum is. Op de peildatum zijn deze feitcodes dan nog niet van kracht. Betreft: ‘Goed om te weten’, F2, F3 en F4 (hoofdstuk Herkennen) en de bronnenlijsten. Het voorbehoud ‘Controleer steeds welke feitcodes op het moment van optreden daadwerkelijk van toepassing zijn’ staat al op ‘Goed om te weten’.
+- Praktijk, ‘Wat zet ik in het proces-verbaal?’: ‘Naar verwachting zijn op 1 december 2026 de feitcodes voor het bezit en gebruik van F2- en F3-vuurwerk bekend.’ Het erratum is inmiddels gepubliceerd, dus deze formulering is achterhaald.
+
+**Certificaten.** Het certificaat toont altijd de actuele peildatum uit de cursusdata. Per certificaat wordt geen peildatum opgeslagen; de datum van behalen wordt ook niet opgeslagen. Na publicatie tonen daarom ook eerder behaalde certificaten (`ex` en `oudCert`) bij opnieuw openen 29 november 2026. De oorspronkelijke peildatum van een eerder certificaat is technisch niet te herleiden. Certificaatnummers, scores en persoonsgegevens blijven ongewijzigd. Dit is aan Jan gerapporteerd vóór de merge.
+
+Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
