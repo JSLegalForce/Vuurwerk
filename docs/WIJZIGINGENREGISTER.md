@@ -973,3 +973,13 @@ Resultaten:
 Aandachtspunt (niet gewijzigd): zes oudere vragen (posities 0, 2, 3, 4, 9 en 14) hebben in de nabespreking geen bronvermelding, omdat hun toelichting geen regel ‘Bronnen:’ bevat. Dit is ongewijzigde bestaande inhoud.
 
 Eindoordeel: correct en volledig afgerond.
+
+### Eindtoets – Vraag ‘Je bent gemeentelijk boa in domein I. Op oudejaarsavond gooit een groep zwaar vuurwerk naar voorbijgangers op het stationsplein. …’ – juiste antwoord en toelichting taakstelling
+
+Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één keer voor; index 14 in `eindtoets`). Juiste antwoordindex vóór en na: 3.
+
+- Alleen gewijzigd: `opties[3]` (het juiste antwoord, nu ‘Ik houd veilige afstand, schakel de politie in en geef mijn waarnemingen door. Gelet op de grote gevaarzetting en de verstoring van de openbare orde is het optreden tegen deze groep een politietaak.’) en `uitleg` (‘Waarom?’, ‘Meer uitleg’ over bevoegdheid versus taakstelling, Onthoud, en vijf bronnen in het bestaande uitklapblok). Vraag, afbeelding, alt-tekst, thema, klasse, de drie onjuiste antwoorden, volgorde, score, slaaggrens (80%), opslag, certificaat, CSS en `app.js` ongewijzigd; automatische vergelijking vóór/na: alleen deze twee velden verschillen.
+- Bronnen gecontroleerd aan de hand van de oorspronkelijke documenten: Politiewet 2012, art. 3; Stcrt. 2026, 10221 (wijziging Beleidsregels, bijlage L); Handhavingsplan jaarwisseling, maart 2026 (p. 24, § 7.2, en p. 29, § 7.4, actie 3); Stb. 2026, 168, NvT § 6.4.2. Afwijkingen van de aangeleverde tekst: de vindplaats in het Handhavingsplan is gepreciseerd (de boa-passage staat op p. 29, niet op p. 24) en ‘2026’ is uit de documenttitel gehaald. Aanvulling na controle door ChatGPT: VNG – Handelingskader vuurwerk Boa Domein I, 12 november 2026, p. 2 (hoofdstuk 1, Inleiding) is door Jan/ChatGPT geverifieerd aan het originele document en als vijfde bron toegevoegd; de zin over kleinschalig bezit en gebruik verwijst nu naar de NvT bij het Besluit veilige jaarwisseling én het VNG-handelingskader.
+- Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); juiste antwoord (na aanvulling opnieuw getest) bij zeven antwoordvolgordes (op A, B, C en D) opgeslagen als index 3 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en vijf bronnen; lopende en afgeronde toets naast `main` identiek; certificaat bij 100% wel en bij 75% niet beschikbaar (18 oefenvraagantwoorden), gelijk aan `main`; launcher opent de live cursus; geen scriptfouten.
+
+Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
