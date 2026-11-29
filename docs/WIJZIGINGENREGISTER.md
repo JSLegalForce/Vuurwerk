@@ -973,3 +973,13 @@ Resultaten:
 Aandachtspunt (niet gewijzigd): zes oudere vragen (posities 0, 2, 3, 4, 9 en 14) hebben in de nabespreking geen bronvermelding, omdat hun toelichting geen regel ‘Bronnen:’ bevat. Dit is ongewijzigde bestaande inhoud.
 
 Eindoordeel: correct en volledig afgerond.
+
+### Eindtoets – Vraag ‘Je bent gemeentelijk boa in domein I. Op oudejaarsavond gooit een groep zwaar vuurwerk naar voorbijgangers op het stationsplein. …’ – juiste antwoord en toelichting taakstelling
+
+Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één keer voor; index 14 in `eindtoets`). Juiste antwoordindex vóór en na: 3.
+
+- Alleen gewijzigd: `opties[3]` (het juiste antwoord, nu ‘Ik houd veilige afstand, schakel de politie in en geef mijn waarnemingen door. Gelet op de grote gevaarzetting en de verstoring van de openbare orde is het optreden tegen deze groep een politietaak.’) en `uitleg` (‘Waarom?’, ‘Meer uitleg’ over bevoegdheid versus taakstelling, Onthoud, en vier bronnen in het bestaande uitklapblok). Vraag, afbeelding, alt-tekst, thema, klasse, de drie onjuiste antwoorden, volgorde, score, slaaggrens (80%), opslag, certificaat, CSS en `app.js` ongewijzigd; automatische vergelijking vóór/na: alleen deze twee velden verschillen.
+- Bronnen gecontroleerd aan de hand van de oorspronkelijke documenten: Politiewet 2012, art. 3; Stcrt. 2026, 10221 (wijziging Beleidsregels, bijlage L); Handhavingsplan jaarwisseling, maart 2026 (p. 24, § 7.2, en p. 29, § 7.4, actie 3); Stb. 2026, 168, NvT § 6.4.2. Afwijkingen van de aangeleverde tekst: de vindplaats in het Handhavingsplan is gepreciseerd (de boa-passage staat op p. 29, niet op p. 24), ‘2026’ is uit de documenttitel gehaald, en de zin over kleinschalig bezit en gebruik is toegeschreven aan de NvT bij het Besluit veilige jaarwisseling, omdat ‘VNG – Handelingskader vuurwerk Boa Domein I, pagina 2’ niet kon worden geverifieerd (document niet openbaar raadpleegbaar). Die bron is daarom niet opgenomen.
+- Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); juiste antwoord bij zeven antwoordvolgordes (op A, B, C en D) opgeslagen als index 3 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en Bronnen; lopende en afgeronde toets naast `main` identiek; certificaat bij 100% wel en bij 75% niet beschikbaar (18 oefenvraagantwoorden), gelijk aan `main`; launcher opent de live cursus; geen scriptfouten.
+
+Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
