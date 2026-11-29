@@ -886,13 +886,19 @@ Status: **Gemerged en live gecontroleerd op 28 november 2026.**
 
 Datum: 29 november 2026. Uitsluitend het veld `uitleg` van deze eindtoetsvraag (index 10 in `eindtoets`) is vervangen door de door Jan aangeleverde tekst (art. 18 WED en art. 56, vierde lid, Sv). Vraagtekst, antwoorden, volgorde, juiste antwoord (`juist` = 0), opslagsleutel, scoreberekening, certificaat en `app.js` ongewijzigd; geen migratie of reset. De toelichting wordt alleen in de nabespreking getoond en niet opgeslagen. Gecontroleerd met testgegevens in een aparte browsersessie, nieuwe versie naast `main`: lopende toets (deze vraag als ‘Vraag 2 van 16’) verschijnt gelijk, bewaard antwoord blijft na herladen behouden, toets kan worden afgerond met dezelfde score, afgeronde toets na herladen ongewijzigd; alleen de toelichting in de nabespreking verschilt.
 
+Gemerged: PR #185 op 29 november 2026 (merge-commit `a27cd61`); live gecontroleerd (zie ‘Eindtoets – integrale eindcontrole’).
+
 ### Eindtoets – Vraag ‘Je hebt drie dozen met 'F2' in beslag genomen. Wat doe je daarna?’ – Toelichting KVI en VNG-handelingskader
 
 Datum: 29 november 2026. Uitsluitend het veld `uitleg` van deze eindtoetsvraag (index 12 in `eindtoets`) is vervangen door de door Jan aangeleverde tekst (KVI en art. 94 lid 3 Sv als eerste alinea, zodat deze onder ‘Waarom?’ staat; hulpofficier, proces-verbaal en veilige opslag/afvoer volgens het VNG-handelingskader onder ‘Meer uitleg’; drie bronnen). Vraagtekst, antwoorden, volgorde, juiste antwoord (`juist` = 0), opslag, score, certificaat en `app.js` ongewijzigd. Gecontroleerd met testgegevens in een aparte browsersessie naast `main`: lopende toets (‘Vraag 3 van 16’) en bewaard antwoord na herladen gelijk, afronden met dezelfde score, afgeronde toets na herladen ongewijzigd; alleen de toelichting in de nabespreking verschilt.
 
+Gemerged: PR #186 op 29 november 2026 (merge-commit `6d249c7`); live gecontroleerd (zie ‘Eindtoets – integrale eindcontrole’).
+
 ### Eindtoets – Vraag ‘In een tas liggen vijf grote voorwerpen. Ze zijn met tape omwikkeld en hebben geen etiket. …’ – Toelichting proces-verbaal onbekend vuurwerk
 
 Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één keer voor; index 1 in `eindtoets`). Uitsluitend het veld `uitleg` is vernieuwd (eerste alinea onder ‘Waarom?’; ‘Meer uitleg’ met de VNG-werkwijze voor onbekend vuurwerk; bronnen VNG-handelingskader en art. 152 Sv). Vraag, antwoorden, antwoordindex (`juist` = 0), volgorde, score, opslag, certificaat en `app.js` ongewijzigd; automatische vergelijking vóór/na: alleen dit veld verschilt. Gecontroleerd met testgegevens in een aparte browsersessie naast `main`: lopende toets en bewaard antwoord na herladen gelijk, afronden met dezelfde score, afgeronde toets na herladen ongewijzigd, geen scriptfouten.
+
+Gemerged: PR #187 op 29 november 2026 (merge-commit `b6bd4db`); live gecontroleerd (zie ‘Eindtoets – integrale eindcontrole’).
 
 ### Eindtoets – Vraag ‘Je ziet groot vuurwerk zonder etiket. Het is met tape omwikkeld. Wat doe je?’ – nieuwe vraagstelling, antwoorden, toelichting en afbeelding
 
@@ -925,4 +931,45 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 - Alleen gewijzigd: `opties[1]` (het juiste antwoord, nu inclusief ‘… en of je de zaak volgens het VNG-handelingskader zelfstandig mag afhandelen.’) en `uitleg` (‘Waarom?’, ‘Meer uitleg’ over wettelijk bevoegd zijn versus zelfstandig afhandelen volgens het VNG-handelingskader, Onthoud, en vijf bronnen in het bestaande uitklapblok). Vraag, afbeelding, alt-tekst, thema, klasse, de drie onjuiste antwoorden, volgorde, score, slaaggrens (80%), opslag, certificaat, CSS en `app.js` ongewijzigd; automatische vergelijking vóór/na: alleen deze twee velden verschillen.
 - Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); juiste antwoord bij vijf willekeurige antwoordvolgordes (A, B, C of D) opgeslagen als index 1 en goed gerekend; nabespreking bij juist en onjuist antwoord; lopende, afgeronde (13%) en geslaagde (100%) toets naast `main` identiek; geen scriptfouten.
 
-Status: **Pull request aangemaakt; nog niet gemerged of gepubliceerd** (wacht op beoordeling door Jan).
+Gemerged: PR #190 op 29 november 2026 na akkoord van Jan (merge-commit `a37598126e16033f60677d1c259dc95c810d43d2`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026** (zie ‘Eindtoets – integrale eindcontrole’).
+
+### Eindtoets – integrale eindcontrole (29 november 2026)
+
+Controle van alle eindtoets-PR’s, de actuele `main` (@ `a375981`) en de live website, uitsluitend met testgegevens in schone browsersessies; geen deelnemersgegevens aangeraakt en geen inhoudelijke wijzigingen.
+
+Historie: alle eindtoets-PR’s (#66–#88, #94–#96, #102, #125, #185–#190) zijn gemerged; er staan geen eindtoets-PR’s meer open. De PR’s van oktober 2026 (#66–#96, #102) dateren van vóór dit register en worden hier voor de volledigheid opgenomen. Per vraag is nagegaan dat de wijziging van de laatste PR in `main` staat en dat latere wijzigingen alleen uit later goedgekeurde PR’s of commits komen (o.a. `fb94b65`, direct op `main`: tekst juist antwoord opsporingsfouillering, 19 oktober 2026); er zijn geen eerdere verbeteringen onbedoeld teruggedraaid. PR #88 (nabespreking), #96 (historische 15-vragentoetsen) en #125 (themalabel) betreffen de werking/weergave, niet de vraaginhoud.
+
+| Positie | Vraag (verkort) | Juiste index | PR’s | Live | Afbeelding | Feedback en bronnen |
+|---|---|---|---|---|---|---|
+| 0 | Je treft in een open sporttas een doos vuurwerk aan. Op het etiket staat duidelijk ‘F3’. … | 2 | #66, #67 | ja | laadt | ‘Waarom?’ correct |
+| 1 | In een tas liggen vijf grote voorwerpen … Wat schrijf je in je proces-verbaal? | 0 | #82, #187 | ja | laadt | ‘Waarom?’ correct, VNG-handelingskader |
+| 2 | Wat verbiedt art. 9.2.2.1a, eerste lid, Wet milieubeheer? | 3 | #68, #69 | ja | laadt | ‘Waarom?’ correct |
+| 3 | 31 december, 19.00 uur. Een stichting steekt … vuurwerk af. … | 2 | – | ja | geen (illustratie) | ‘Waarom?’ correct |
+| 4 | Het is 1 januari, 03.00 uur. Een stichting heeft een ontheffing … | 3 | #71 | ja | laadt | ‘Waarom?’ correct |
+| 5 | Een collega zegt: “Art. 9.2.2.1a Wet milieubeheer staat in mijn domeinlijst. …” | 1 | #72, #73, #190 | ja | laadt | ‘Waarom?’ correct, VNG-handelingskader |
+| 6 | Bij een controle zie je … mortierbommen (shells) met de aanduiding ‘F4’. … | 1 | #74, #75 | ja | laadt | ‘Waarom?’ correct |
+| 7 | Je ziet in iemands rugzak een doos met op het etiket “F3”. … | 0 | #76, #77 | ja | laadt | ‘Waarom?’ correct |
+| 8 | Je ziet iemand F2-vuurwerk uit zijn tas pakken en afsteken. … identiteit … | 2 | #83, #84, #102 | ja | laadt | ‘Waarom?’ correct |
+| 9 | Je controleert een auto op grond van art. 23 WED. … | 1 | #85 | ja | laadt | ‘Waarom?’ correct |
+| 10 | Je ziet een man F2-vuurwerk uit zijn jaszak halen en afsteken. … fouilleren … | 0 | #95, `fb94b65`, #185 | ja | laadt | ‘Waarom?’ correct |
+| 11 | Je ziet een man F2-vuurwerk afsteken. Hij loopt weg … een uur later … | 0 | #94 | ja | laadt | ‘Waarom?’ correct |
+| 12 | Je hebt drie dozen met 'F2' in beslag genomen. Wat doe je daarna? | 0 | #79, #80, #81, #186 | ja | laadt | ‘Waarom?’ correct, VNG-handelingskader |
+| 13 | Je ziet een stuk vuurwerk zonder etiket. Het is met tape omwikkeld. … | 0 | #78, #188 | ja | laadt | ‘Waarom?’ correct, VNG-handelingskader |
+| 14 | Je bent gemeentelijk boa in domein I. Op oudejaarsavond … stationsplein … | 3 | #70 | ja | laadt | ‘Waarom?’ correct |
+| 15 | Welke zin kun je wél in een proces-verbaal zetten? | 2 | #86, #87 | ja | laadt | ‘Waarom?’ correct |
+
+Resultaten:
+
+- Live `index.html`, `app.js`, `soorten.css`, `app.css` en `responsive.css` byte-identiek aan `main`; 16 vragen, alle vraagteksten uniek, slaaggrens 80%.
+- Per vraag op 1440, 820 en 390 px met een willekeurige antwoordvolgorde: vraagtekst en vier antwoorden gelijk aan de data, afbeelding geladen, geen horizontaal scrollen, geen scriptfouten; het juiste antwoord (getoond als A, B, C of D) wordt opgeslagen met de juiste interne index.
+- 20 nieuwe toetsen via de bestaande husselfunctie: telkens alle 16 vragen; wisselende eerste vraag en antwoordvolgorde.
+- Nabespreking bij alle antwoorden juist en bij alle antwoorden fout: per vraag de juiste status, ‘Waarom?’ en waar aanwezig ‘Meer uitleg’ en ‘Bronnen’; uitklappen werkt. Verwijzingen naar het VNG-handelingskader staan bij de vier afgesproken vragen (posities 1, 5, 12, 13).
+- Certificaat: volledig testprofiel (alle 18 oefenvragen beantwoord) en geslaagde toets (100%): knop ‘Certificaat bekijken’ zichtbaar, certificaat met naam, score, datum en peildatum, blijft na herladen beschikbaar. Niet geslaagd (75%): geen certificaatknop.
+- Lopende, afgeronde en geslaagde toetsen (testgegevens) na elke wijziging vergeleken met de vorige versie: bewaarde antwoorden, voortgang, score en resultaat identiek.
+- Launcher (ongewijzigd): opent de live cursus met de actuele versie.
+
+Aandachtspunt (niet gewijzigd): zes oudere vragen (posities 0, 2, 3, 4, 9 en 14) hebben in de nabespreking geen bronvermelding, omdat hun toelichting geen regel ‘Bronnen:’ bevat. Dit is ongewijzigde bestaande inhoud.
+
+Eindoordeel: correct en volledig afgerond.
