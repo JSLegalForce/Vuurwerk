@@ -1058,3 +1058,13 @@ Status: **Gemerged en live gecontroleerd op 29 november 2026.**
 - Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
 
 Aandachtspunt (niet gewijzigd): de afbeelding toont een boa die de doos F3-vuurwerk vasthoudt; op verzoek vooralsnog ongewijzigd.
+
+### Eindtoets – Vraag ‘Je ziet iemand F2-vuurwerk uit zijn tas pakken en afsteken. Je wilt zijn identiteit vaststellen. Welke bevoegdheid gebruik je?’ – toelichting bevoegdheid naar doel
+
+Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één keer voor; index 8 in `eindtoets`). Juiste antwoordindex vóór en na: 2 (‘Art. 52 Sv: je houdt hem staande om zijn identiteit vast te stellen.’).
+
+- Alleen gewijzigd: `uitleg` (‘Waarom?’ over verdachte (art. 27 Sv) en staandehouding (art. 52 Sv), ‘Meer uitleg’ over Sv- en WED-bevoegdheden naar doel, met een opsomming art. 52 Sv / 18 / 23 / 24a lid 1 WED en het onderscheid tussen bevoegdheid en medewerkingsplicht, Onthoud, en zes bronnen in het bestaande uitklapblok). De opsomming staat als regels met ‘•’ binnen één alinea; de bestaande nabespreking toont regeleinden al (geen wijziging aan CSS of `app.js`). Vraag, alle vier antwoorden, afbeelding, alt-tekst, thema, klasse (`ex-bev`), volgorde, score, slaaggrens (80%), opslag en certificaat ongewijzigd; automatische vergelijking vóór/na: alleen dit veld verschilt.
+- Bronnen gecontroleerd op wetten.overheid.nl: art. 27 lid 1 Sv (verdachte: redelijk vermoeden van schuld); art. 27a lid 1 Sv (vaststellen identiteit); art. 52 Sv (identiteit vaststellen op de wijze van art. 27a lid 1, eerste volzin, en daartoe staande houden); art. 18 lid 1 WED (inbeslagneming); art. 23 WED (onderzoek vervoermiddelen en lading); art. 24a lid 1 WED (medewerkingsplicht van ‘een ieder’, geen bevoegdheid van de opsporingsambtenaar). In lijn met de bestaande theorie en de andere eindtoetsvraag over art. 24a WED.
+- Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen, opsomming leesbaar); vraag op wisselende posities bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A, B, C en D) opgeslagen als index 2 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en zes bronnen; lopende en afgeronde toets naast `main` identiek; certificaat met volledig testprofiel bij 100% wel en bij 75% niet beschikbaar; launcher opent de live cursus; geen scriptfouten.
+
+Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
