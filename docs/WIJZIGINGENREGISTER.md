@@ -1003,4 +1003,12 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 - Bronnen gecontroleerd: art. 9.2.2.1a Wm (verbod bezit en gebruik F2/F3) en art. 1a WED (noemt art. 9.2.2.1a Wm) op wetten.overheid.nl; Vuurwerkbesluit (definitie professioneel vuurwerk, o.a. categorie F4); Regeling domeinlijsten, Domein I, conform eerdere controle (PR #190). VNG – Handelingskader vuurwerk Boa Domein I, 12 november 2026, p. 6 en 9: door ChatGPT geverifieerd aan het aangeleverde originele document.
 - Getest met testgegevens: weergave en afbeelding op 1440, 820 en 390 px (volledig zichtbaar, niet uitgerekt, geen horizontaal scrollen); afbeelding met nieuwe cacheversie laadt (200, image/webp); vraag verschijnt op wisselende posities bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A, B, C en D) opgeslagen als index 1 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en vijf bronnen; lopende en afgeronde toets naast `main` identiek; certificaat bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Gecontroleerd: ChatGPT heeft PR #194 zelfstandig beoordeeld (broncode, juiste antwoord, feedback, bronnen en afbeelding) en akkoord gegeven; geen verdere aanpassingen.
+
+Gemerged: PR #194 op 29 november 2026 na akkoord van Jan (merge-commit `56597cb6e65b52715c5ab604e25b06cef9f61f28`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+- Live gelijk aan `main` (bytevergelijking `index.html` en `eind-f4-bestelbus.webp`). Vraag via exacte vraagtekst gevonden: één keer, interne positie 6, juiste antwoordindex 1; 16 vragen, slaaggrens 80%.
+- Live getest met testgegevens: weergave op 1440, 820 en 390 px zonder horizontaal scrollen, afbeelding volledig zichtbaar (1536 × 1024, laadt als image/webp met `?v=vw261129c`); vraag op wisselende posities en juiste antwoord op wisselende letters bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 1 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg en vijf bronnen; lopende toets (afgerond 38%) en afgeronde toets (13%) identiek aan de versie vóór de merge; certificaat met volledig testprofiel (18 antwoorden) bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+- Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
