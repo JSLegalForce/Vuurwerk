@@ -1158,6 +1158,36 @@ Datum: 29 november 2026. Aanleiding: integrale eindcontrole (bevindingen P1-1 en
 
 **Gevolgen voor bestaande cursisten.** Cursisten die eerder op ‘Terug naar start’ hebben geklikt maar daarna níet op ‘Start de e-learning’, hebben hun gegevens nog: na deze wijziging komen zij via ‘Verdergaan’ weer bij hun resultaat, eindtoets of certificaat (getest met opslaggegevens van v39/v40). Gegevens die door de oude knop ‘Start de e-learning’ of door een overschreven eindtoets (P2) al zijn verwijderd of vervangen, staan alleen in de browser van de cursist en zijn nergens anders opgeslagen; die zijn technisch niet herstelbaar. Er worden geen vervangende resultaten of certificaten aangemaakt.
 
-Getest met fictieve testprofielen in Chromium, Firefox en WebKit op 1280, 820 en 390 px (zie PR).
+Getest met fictieve testprofielen in Chromium, Firefox en WebKit op 1280, 820 en 390 px (zie PR #208 en de live eindcontrole hieronder).
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Status: **Gemerged en live** — PR #208 gemerged op 29 november 2026 (mergecommit `2a7c3ab`) na onafhankelijke controle door ChatGPT en toestemming van Jan.
+
+**Live eindcontrole (29 november 2026, https://jslegalforce.github.io/Vuurwerk/, uitsluitend fictieve testprofielen).**
+- Publicatie: alle 137 gepubliceerde bestanden (`index.html` en `assets/`) zijn byte-voor-byte gelijk aan main `2a7c3ab`; `app.js?v=vw261129i` wordt geladen.
+- Launcher (https://jslegalforce.github.io/Vuurwerk-launcher/): openen direct en ingebed in een iframe, starten en hervatten in Chromium, Firefox en WebKit (1440 en 390 px); laadt `vw261129i`, `window.opener` is leeg, geen fouten.
+- Regressietests T1–T11 in Chromium, Firefox en WebKit op desktop (1280 px), tablet (820 px) en mobiel (390 px), alle 9 combinaties groen. Getest:
+  - ‘Terug naar start’ → ‘Verdergaan’;
+  - een lopende eindtoets;
+  - een onvoldoende, een voldoende zonder alle oefenvragen en een voldoende met certificaat;
+  - ‘Oefenvragen afronden’ en ‘Volgende open oefenvraag’;
+  - opslag uit oudere versies (v17, v20, v27, v35, v39 en v40, met een eerder certificaat);
+  - certificaatvoorwaarden;
+  - ‘Opnieuw beginnen’ en herkansen.
+- Aanvullende tests in Chromium, Firefox en WebKit, alle groen:
+  - een lege en een gedeeltelijk beantwoorde eindtoets hervatten (vraag- en antwoordvolgorde blijven gelijk, ook na herladen);
+  - meerdere tabbladen bij opeenvolgende handelingen (uitslag en certificaatnummer, oefenantwoorden, verouderde startpagina en lopende eindtoets blijven behouden; vertraging tussen tabbladen 0–2 ms);
+  - de waarschuwing bij ‘Opnieuw beginnen’ in 5 situaties (annuleren behoudt alles; bevestigen wist; zonder voortgang geen vraag).
+- Volledige doorloop in 3 browsers × 3 formaten:
+  - alle 62 cursusstappen (1 info, 43 pagina’s, 18 oefenvragen) en alle 16 eindtoetsvragen;
+  - uitslag 13/16 = 81%, geslaagd, met certificaat (naam, datum, peildatum en uniek certificaatnummer);
+  - 0 JavaScript-, console- en netwerkfouten.
+- Husselen: 20.000 husselingen zonder fout met gelijkmatige verdeling; 12/12 aangemaakte eindtoetsen met een unieke volgorde.
+- Score en slaaggrens: 0–16 goed exact berekend; 12 goed (75%) is niet geslaagd, 13 goed (81%) is geslaagd.
+- Layout (1440 en 390 px) en afbeeldingen (3 browsers): geen kapotte afbeeldingen, geen ontbrekende alt-teksten, geen overloop.
+
+**Geaccepteerde restrisico’s (Jan, 29 november 2026).**
+- Bij handelingen in twee tabbladen binnen dezelfde paar milliseconden kan de laatste klik van één tabblad verloren gaan. Live geforceerd getest, 30 pogingen per browser: ‘Inleveren’ moest dan opnieuw in 7× Chromium, 2× Firefox en 12× WebKit. Alle eindtoets- en oefenantwoorden bleven in alle gevallen behouden, en het scherm kwam overeen met de opslag.
+- Caching door GitHub Pages: `index.html` heeft `max-age=600`, dus cursisten kunnen de vorige versie tot ongeveer 10 minuten na publicatie nog krijgen. De opslag is in beide richtingen uitwisselbaar.
+- Tabbladen die al openstonden met de vorige productieversie krijgen de bescherming tussen tabbladen pas na herladen.
+
+Hiermee is deze technische verbeterfase afgesloten.
