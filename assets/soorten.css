@@ -2747,6 +2747,7 @@
   .card.qcard.q-pk .pk-info-ic{width:40px;height:40px}
   .card.qcard.q-pk .pk-tip{grid-template-columns:32px minmax(0,1fr);padding:12px 14px;gap:12px}
   .card.qcard.q-pk .pk-tip-ic{width:30px;height:30px}
+  .card.qcard.q-pk .pk-v4>.pk-tip{margin-left:0} /* P3-3 (29-11-2026): tipkader van H3 oefenvraag 3 staat niet in de ingesprongen feedbackkolom */
 }
 /* praktijkopzet v3 (21-11-2026, H3 oefenvraag 9): illustratie i.p.v. foto, tussenkopjes, lijsten en tipkader met kop; alleen binnen .q-pk */
 .card.qcard.q-pk .q-layout>.q-side>.art-obj{margin:0 auto;align-self:center}

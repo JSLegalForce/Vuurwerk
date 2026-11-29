@@ -1251,3 +1251,21 @@ Datum: 29 november 2026. Aanleiding: definitieve afrondingsopdracht van Jan (pun
 - De nieuwe Awb-link (art. 5:11, versie 10-11-2026) opent correct.
 
 Status: **Pull request aangemaakt** (zie hieronder voor merge en publicatie).
+
+### Techniek – certificaatdatum en peildatum vastleggen (P3-2) en tipkader op mobiel (P3-3)
+
+Datum: 29 november 2026. Aanleiding: definitieve afrondingsopdracht van Jan (punten 4 en 5).
+
+**Certificaat (P3-2), `assets/app.js`, functie `certificaat()`.**
+- Bij het eerste afgeven van een nieuw certificaat (het moment waarop het certificaatnummer ontstaat) slaat de cursus twee extra velden in `ex` op:
+  - `certDatum`: de datum van afgeven, als `jjjj-mm-dd`;
+  - `certPeil`: de op dat moment geldende juridische peildatum.
+
+  Bij elke latere weergave verschijnen deze vastgelegde waarden, ook als de peildatum van de cursus later verandert.
+- Opslagsleutel, opslagversie v40 en de bestaande velden zijn ongewijzigd. Er is geen migratie. De oude productieversie laat de extra velden ongemoeid; getest.
+- Bestaande certificaten (met nummer, zonder vastgelegde datum) en eerder behaalde certificaten uit oude versies (`oudCert`) houden het oude gedrag: datum van bekijken en actuele peildatum. De oorspronkelijke datum en peildatum zijn technisch niet te achterhalen. Er wordt niets verzonnen of achteraf vastgelegd. Certificaatnummers, scores en namen blijven behouden. Dit is een geaccepteerde beperking.
+- Herkansen maakt zoals voorheen een nieuwe toets. Het nieuwe certificaat krijgt een eigen datum en peildatum.
+
+**Tipkader op mobiel (P3-3), `assets/soorten.css`.** Op schermen tot 760 px kreeg het tipkader bij hoofdstuk 3, oefenvraag 3 (`.pk-v4 > .pk-tip`) dezelfde negatieve marge als de kaders in de ingesprongen feedbackkolom, terwijl het daar niet in staat. Daardoor viel het 24 px links buiten beeld. Deze ene regel in de mobiele mediaquery zet die marge terug op 0. Gemeten in Chromium, Firefox en WebKit op 360, 390 en 430 px: het kader begint nu binnen de kaart (x = 28 px), zonder horizontaal scrollen. Tablet en desktop zijn ongewijzigd.
+
+Cacheversies: `app.js?v=vw261129l` en `soorten.css?v=vw261129a`.

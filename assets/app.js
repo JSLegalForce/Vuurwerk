@@ -861,13 +861,18 @@ function certificaat(pct,oud){
   phase=oud?'welkom':'certificaat';save();
   const jaar=new Date().getFullYear();
   let nr=oud?(oud.nr||('JSLF-VW-'+jaar+'-'+Math.random().toString(36).slice(2,8).toUpperCase())):((ex&&ex.nr)?ex.nr:('JSLF-VW-'+jaar+'-'+Math.random().toString(36).slice(2,8).toUpperCase()));
-  if(oud){if(!oud.nr){oud.nr=nr;save();}}else if(ex){ex.nr=nr;save();}
-  const datum=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+  /* P3-2 (29-11-2026): bij het eerste afgeven van een nieuw certificaat (nieuw nummer) worden de datum en de juridische peildatum
+     vastgelegd in ex (extra velden, opslagversie blijft v40). Certificaten van vóór deze wijziging hebben die velden niet:
+     daar blijft het oude gedrag (datum van vandaag, actuele peildatum); er wordt geen datum verzonnen. */
+  if(oud){if(!oud.nr){oud.nr=nr;save();}}else if(ex){if(!ex.nr){const d=new Date();ex.certDatum=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');ex.certPeil=D.peildatum;}ex.nr=nr;save();}
+  const vast=(!oud&&ex&&ex.certDatum)?ex.certDatum.split('-').map(Number):null;
+  const datum=(vast?new Date(vast[0],vast[1]-1,vast[2]):new Date()).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+  const peil=(!oud&&ex&&ex.certPeil)?ex.certPeil:D.peildatum;
   setScreen('<article class="card certcard"><div class="cert"><div class="top"></div><div class="sh">'+LOGO+'</div>'
    +'<div class="k">JS Legal Force · Certificaat</div><h2>CERTIFICAAT</h2><p class="lead">Dit certificaat bevestigt dat</p>'
    +'<div class="naam">'+esc(profiel.voornaam+' '+profiel.achternaam)+'</div>'
    +'<p class="opl">de e-learning <b>'+esc(D.opleiding)+'</b> en de bijbehorende eindtoets van JS Legal Force met goed gevolg heeft afgerond.</p>'
-   +'<div class="meta"><div><div class="mk">Score eindtoets</div><div class="mv">'+pct+'%</div></div><div><div class="mk">Datum</div><div class="mv">'+datum+'</div></div><div><div class="mk">Juridische peildatum</div><div class="mv">'+esc(D.peildatum)+'</div></div><div><div class="mk">Certificaatnr.</div><div class="mv">'+nr+'</div></div></div><p class="cert-note">Dit certificaat is een bewijs van succesvolle afronding en het behaalde toetsresultaat. Het betreft geen wettelijk erkend diploma of beroepskwalificatie.</p></div>'
+   +'<div class="meta"><div><div class="mk">Score eindtoets</div><div class="mv">'+pct+'%</div></div><div><div class="mk">Datum</div><div class="mv">'+datum+'</div></div><div><div class="mk">Juridische peildatum</div><div class="mv">'+esc(peil)+'</div></div><div><div class="mk">Certificaatnr.</div><div class="mv">'+nr+'</div></div></div><p class="cert-note">Dit certificaat is een bewijs van succesvolle afronding en het behaalde toetsresultaat. Het betreft geen wettelijk erkend diploma of beroepskwalificatie.</p></div>'
    +'<div class="acts"><button class="btn btn-primary btn-lg" id="dl"><span>↓ Download certificaat (PDF)</span></button><button class="btn btn-ghost" id="terug">'+pijlL+'<span>Terug naar resultaat</span></button></div></article>',{lab:'Certificaat',sub:'Certificaat',frac:1});
   document.getElementById('dl').onclick=()=>window.print();
   document.getElementById('terug').onclick=()=>{if(oud)welkom();else exResult();};
