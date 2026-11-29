@@ -318,6 +318,8 @@ const SKEY='jslf-vw-v1';
 function save(){try{localStorage.setItem(SKEY,JSON.stringify({v:40,profiel,phase,si,answers,ex,oudCert}));}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){return null;}}
 function wis(){try{localStorage.removeItem(SKEY);}catch(e){}}
+/* fix (29-11-2026): heeft een ander tabblad de voortgang gewijzigd, dan leest dit tabblad die opnieuw in, zodat het nooit met verouderde gegevens nieuwere gegevens overschrijft */
+window.addEventListener('storage',e=>{if(e.key!==SKEY)return;const sv=load();if(sv&&sv.profiel&&sv.phase&&sv.phase!=='intake')hervat(sv);else intake();});
 
 function fnRender(text,voetnoten){
   const lijst=[],kaart={};
@@ -373,8 +375,8 @@ function intake(){
       +'<div class="hero-acts"><button class="btn btn-primary btn-lg" id="verder"><span>Verdergaan</span>'+pijlR+'</button><button class="btn btn-ghost" id="opnieuw">Opnieuw beginnen</button></div>',art:'boa-armen'}),{lab:'Voortgang gevonden'});
     document.getElementById('verder').onclick=()=>hervat(sv);
     document.getElementById('opnieuw').onclick=()=>{
-      /* fix (29-11-2026): bestaand eindtoetsresultaat of certificaat nooit ongemerkt verwijderen */
-      if(((sv.ex&&sv.ex.submitted)||sv.oudCert)&&!confirm('Op dit apparaat staat een eindtoetsresultaat of certificaat van '+sv.profiel.voornaam+' '+sv.profiel.achternaam+'. Als je opnieuw begint, worden dit resultaat en certificaat en alle voortgang verwijderd. Weet je het zeker?'))return;
+      /* fix (29-11-2026): bestaande voortgang, resultaten of certificaten nooit ongemerkt verwijderen */
+      if((sv.ex||sv.oudCert||(sv.si||0)>0||Object.keys(sv.answers||{}).length)&&!confirm('Op dit apparaat staat opgeslagen voortgang van '+sv.profiel.voornaam+' '+sv.profiel.achternaam+' (zoals beantwoorde vragen, een eindtoets, een resultaat of een certificaat). Als je opnieuw begint, wordt dit allemaal verwijderd. Weet je het zeker?'))return;
       wis();intake();};
     return;
   }
@@ -567,7 +569,7 @@ function welkom(){
 /* fix P1: verder vanaf de startpagina naar resultaat, lopende eindtoets of lesstap; er wordt niets gewist of opnieuw aangemaakt */
 function verdergaan(){
   if(ex&&ex.submitted)return exResult();
-  if(ex&&ex.sel&&ex.sel.some(x=>x!==null))return exVraag();
+  if(ex&&!ex.submitted)return (ex.sel&&ex.sel.some(x=>x!==null))?exVraag():eindtoetsIntro();
   buildSteps();phase='leren';render();
 }
 function render(){const st=steps[si];if(!st)return eindtoetsIntro();phase='leren';save();return st.type==='info'?infoScreen():st.type==='page'?pageScreen(st):qScreen(st);}
@@ -767,7 +769,8 @@ function eindtoetsIntro(){
   /* fix P2 (29-11-2026): een afgeronde eindtoets met voldoende resultaat wordt nooit vervangen door een nieuwe, lege toets */
   if(ex&&ex.submitted&&ex.pct>=D.eindtoetsDrempel)return exResult();
   phase='eindtoets';
-  nieuweEindtoets();save();
+  if(!ex||ex.submitted)nieuweEindtoets(); /* een al aangemaakte, nog niet afgeronde toets behoudt zijn vraag- en antwoordvolgorde */
+  save();
   setScreen(heroScreen({copy:'<span class="pill">Eindtoets</span><p class="kicker">'+esc(D.opleiding)+'</p><h1 class="h-xl">Eindtoets</h1>'
    +'<p class="lead">Je hebt alle hoofdstukken en de praktijkcasus doorlopen. De eindtoets bevat <b>'+D.eindtoets.length+' vragen</b> over de hele cursus, waaronder enkele praktijkcasussen. Je krijgt <b>geen</b> feedback per vraag. De toelichting verschijnt pas nadat je de toets hebt afgerond.</p>'
    +'<div class="info-rows"><div class="irow">'+di('route')+'<p>Je kunt binnen de toets terugbladeren en je antwoord wijzigen zolang je nog niet hebt afgerond.</p></div>'
