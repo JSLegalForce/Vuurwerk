@@ -893,3 +893,16 @@ Datum: 29 november 2026. Uitsluitend het veld `uitleg` van deze eindtoetsvraag (
 ### Eindtoets – Vraag ‘In een tas liggen vijf grote voorwerpen. Ze zijn met tape omwikkeld en hebben geen etiket. …’ – Toelichting proces-verbaal onbekend vuurwerk
 
 Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één keer voor; index 1 in `eindtoets`). Uitsluitend het veld `uitleg` is vernieuwd (eerste alinea onder ‘Waarom?’; ‘Meer uitleg’ met de VNG-werkwijze voor onbekend vuurwerk; bronnen VNG-handelingskader en art. 152 Sv). Vraag, antwoorden, antwoordindex (`juist` = 0), volgorde, score, opslag, certificaat en `app.js` ongewijzigd; automatische vergelijking vóór/na: alleen dit veld verschilt. Gecontroleerd met testgegevens in een aparte browsersessie naast `main`: lopende toets en bewaard antwoord na herladen gelijk, afronden met dezelfde score, afgeronde toets na herladen ongewijzigd, geen scriptfouten.
+
+### Eindtoets – Vraag ‘Je ziet groot vuurwerk zonder etiket. Het is met tape omwikkeld. Wat doe je?’ – nieuwe vraagstelling, antwoorden, toelichting en afbeelding
+
+Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één keer voor; index 13 in `eindtoets`; positie, thema, `casus` en `klasse` ongewijzigd).
+
+- Vraag nu: ‘Je ziet een stuk vuurwerk zonder etiket. Het is met tape omwikkeld. Je kunt niet vaststellen om welke categorie vuurwerk het gaat. Wat doe je als boa Domein I?’
+- Antwoorden vervangen met behoud van de interne volgorde per betekenis: index 0 (juist) ‘Je houdt veilige afstand, houdt omstanders weg, schakelt de politie in en draagt de zaak aan de politie over.’, 1 openmaken, 2 oppakken, 3 in beslag nemen en vervoeren (was: meenemen in dienstauto). Juiste antwoordindex vóór en na: 0.
+- Toelichting: ‘Waarom?’, ‘Meer uitleg’ (VNG-handelingskader, geen bevoegdheid op grond van art. 9.2.2.1a Wm, politie en COV-beoordeling, Onthoud) en vier bronnen in het bestaande uitklapblok.
+- Afbeelding: nieuw bestand `assets/images/eind-onbekend-vuurwerk-afstand.webp`, de door Jan aangeleverde originele afbeelding (1536×1024, volledige compositie, onbewerkt; alleen omgezet naar WebP); nieuwe alt-tekst; cachebusting via nieuwe bestandsnaam en `?v=vw261129b`. Het oude bestand `eind-bom-tape.webp` wordt nergens anders gebruikt en is niet verwijderd.
+- Alleen `index.html` (velden vraag, opties, uitleg, foto, fotoAlt van deze vraag), het nieuwe afbeeldingsbestand en dit register gewijzigd; `app.js`, CSS, overige vragen, score, slaaggrens en opslag ongewijzigd.
+- Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); juiste antwoord correct beoordeeld bij vijf willekeurige antwoordvolgordes; nabespreking bij juist en onjuist antwoord; lopende en afgeronde toets naast `main` gelijk (bewaarde antwoorden, score, afronden); geen scriptfouten.
+
+Status: **Pull request aangemaakt; nog niet gemerged of gepubliceerd** (wacht op beoordeling door Jan).
