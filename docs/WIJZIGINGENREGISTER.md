@@ -917,3 +917,12 @@ Live eindcontrole (29 november 2026, testgegevens in schone browsersessies; geen
 - Lopende toets, afgeronde toets (13%) en geslaagde toets (100%, 16 van 16) live vergeleken met de versie vóór PR #188: fase, bewaarde antwoorden, voortgang, score en herberekende score identiek; lopende toets kan worden afgerond met dezelfde uitkomst.
 
 Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+### Eindtoets – Vraag ‘Een collega zegt: “Art. 9.2.2.1a Wet milieubeheer staat in mijn domeinlijst. …”’ – juiste antwoord en toelichting met VNG-handelingskader
+
+Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één keer voor; index 5 in `eindtoets`). Juiste antwoordindex vóór en na: 1.
+
+- Alleen gewijzigd: `opties[1]` (het juiste antwoord, nu inclusief ‘… en of je de zaak volgens het VNG-handelingskader zelfstandig mag afhandelen.’) en `uitleg` (‘Waarom?’, ‘Meer uitleg’ over wettelijk bevoegd zijn versus zelfstandig afhandelen volgens het VNG-handelingskader, Onthoud, en vijf bronnen in het bestaande uitklapblok). Vraag, afbeelding, alt-tekst, thema, klasse, de drie onjuiste antwoorden, volgorde, score, slaaggrens (80%), opslag, certificaat, CSS en `app.js` ongewijzigd; automatische vergelijking vóór/na: alleen deze twee velden verschillen.
+- Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); juiste antwoord bij vijf willekeurige antwoordvolgordes (A, B, C of D) opgeslagen als index 1 en goed gerekend; nabespreking bij juist en onjuist antwoord; lopende, afgeronde (13%) en geslaagde (100%) toets naast `main` identiek; geen scriptfouten.
+
+Status: **Pull request aangemaakt; nog niet gemerged of gepubliceerd** (wacht op beoordeling door Jan).
