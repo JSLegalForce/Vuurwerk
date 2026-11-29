@@ -1133,3 +1133,25 @@ Status: **Gemerged en live gecontroleerd op 29 november 2026.**
 - Live gelijk aan `main` (bytevergelijking `index.html`). Vraag via exacte vraagtekst gevonden: één keer, interne positie 4, juiste antwoordindex 3; alleen `uitleg` verschilt van de versie vóór de merge; overige 15 vragen identiek; 16 vragen.
 - Live getest met testgegevens: weergave op 1440, 820 en 390 px zonder horizontaal scrollen; vraag op wisselende posities en juiste antwoord op wisselende letters bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 3 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg en vier bronnen; lopende toets (afgerond 38%) en afgeronde toets (13%) identiek aan de versie vóór de merge; certificaat met volledig testprofiel (18 antwoorden) bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
 - Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
+
+### Techniek – Voortgang en resultaten veiligstellen: ‘Terug naar start’ (P1) en ‘Oefenvragen afronden’ (P2)
+
+Datum: 29 november 2026. Aanleiding: integrale eindcontrole (bevindingen P1-1 en P2-1). Uitsluitend `assets/app.js` gewijzigd en de cacheversie van `app.js` in `index.html` (`?v=vw261128a` → `?v=vw261129f`). Geen wijziging aan cursusinhoud, oefenvragen, eindtoetsvragen, antwoordindexen, feedback, bronnen, afbeeldingen, slaaggrens, peildatum, certificaatinhoud/-vormgeving of CSS. Opslagsleutel `jslf-vw-v1`, opslagversie (`v:40`) en opslagstructuur ongewijzigd; geen gegevensmigratie.
+
+**Oorzaak P1 – ‘Terug naar start’.** De knoppen ‘Terug naar start’ op het resultaatscherm (`exResult()`, `#dash`) en op de eindtoets-intro (`eindtoetsIntro()`, `#terug`) roepen `welkom()` aan; `welkom()` slaat fase `welkom` op. De enige hoofdknop daar, ‘Start de e-learning’ (`#go`), voerde altijd `answers={};ex=null;si=0` uit en sloeg dat bij de eerstvolgende stap op. Er was geen route terug naar resultaat, eindtoets of lesstap; ook na herladen leidde ‘Verdergaan’ (via `hervat()`) weer naar deze startpagina. Gevolg: zolang niet op ‘Start’ was geklikt, stonden de gegevens nog in de browser maar waren ze onbereikbaar; na de klik waren antwoorden en eindtoetsuitslag (inclusief certificaatnummer) verwijderd. Een eerder behaald certificaat uit een oude versie (`oudCert`) werd níet gewist.
+
+**Oorzaak P2 – ‘Oefenvragen afronden’.** Deze knop (alleen bij een voldoende uitslag zonder alle 18 oefenvragen) zette `si=0`; na de laatste lesstap riep `render()`/`pageScreen()`/`lockAndReveal()` `eindtoetsIntro()` aan, dat altijd `nieuweEindtoets()` uitvoert en opslaat. De afgeronde, voldoende eindtoets werd daardoor overschreven door een nieuwe, lege toets. Dit treft vooral cursisten uit oudere versies: de versiemigraties in `hervat()` verwijderen bewust antwoorden op later gewijzigde oefenvragen (o.a. `1-1`, `2-2`, `2-3`, `1-0`, `4-1`), terwijl de eindtoets behouden blijft.
+
+**Oplossing (kleinste betrouwbare wijziging).**
+- `welkom()`: is er voortgang (antwoorden, een positie of een eindtoets), dan heet de hoofdknop ‘Verdergaan’ en roept hij de nieuwe functie `verdergaan()` aan; zonder voortgang blijft ‘Start de e-learning’ met het oude gedrag. Er wordt niets gewist.
+- Nieuwe functie `verdergaan()`: afgeronde eindtoets → resultaat (`exResult()`); lopende eindtoets met antwoorden → eindtoets op dezelfde vraag (`exVraag()`); anders → de opgeslagen lesstap. Leest alleen bestaande gegevens.
+- `eindtoetsIntro()`: bij een afgeronde eindtoets met een voldoende resultaat (≥ 80%) gaat de route naar het resultaat in plaats van een nieuwe toets aan te maken. Herkansen bij een onvoldoende (‘Eindtoets opnieuw maken’) werkt ongewijzigd.
+- ‘Oefenvragen afronden’ (`exResult()`): springt direct naar de eerste onbeantwoorde oefenvraag.
+- `lockAndReveal()`: na een voldoende uitslag gaat de knop na een oefenvraag naar de volgende open oefenvraag (‘Volgende open oefenvraag’) of, als alles is beantwoord, terug naar het resultaat (‘Naar je resultaat’). Zonder voldoende uitslag ongewijzigd.
+- ‘Opnieuw beginnen’ op het intakescherm (`intake()`, `#opnieuw`): als er een afgeronde eindtoets of een eerder certificaat is opgeslagen, vraagt de browser eerst om bevestiging; zonder bevestiging blijft alles staan. Zonder resultaat ongewijzigd.
+
+**Gevolgen voor bestaande cursisten.** Cursisten die eerder op ‘Terug naar start’ hebben geklikt maar daarna níet op ‘Start de e-learning’, hebben hun gegevens nog: na deze wijziging komen zij via ‘Verdergaan’ weer bij hun resultaat, eindtoets of certificaat (getest met opslaggegevens van v39/v40). Gegevens die door de oude knop ‘Start de e-learning’ of door een overschreven eindtoets (P2) al zijn verwijderd of vervangen, staan alleen in de browser van de cursist en zijn nergens anders opgeslagen; die zijn technisch niet herstelbaar. Er worden geen vervangende resultaten of certificaten aangemaakt.
+
+Getest met fictieve testprofielen in Chromium, Firefox en WebKit op 1280, 820 en 390 px (zie PR).
+
+Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).

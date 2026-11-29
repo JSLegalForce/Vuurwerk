@@ -372,7 +372,10 @@ function intake(){
       +'<p class="lead">We hebben opgeslagen voortgang gevonden voor <b>'+esc(sv.profiel.voornaam+' '+sv.profiel.achternaam)+'</b>. Je kunt verdergaan waar je was gebleven of opnieuw beginnen.</p>'
       +'<div class="hero-acts"><button class="btn btn-primary btn-lg" id="verder"><span>Verdergaan</span>'+pijlR+'</button><button class="btn btn-ghost" id="opnieuw">Opnieuw beginnen</button></div>',art:'boa-armen'}),{lab:'Voortgang gevonden'});
     document.getElementById('verder').onclick=()=>hervat(sv);
-    document.getElementById('opnieuw').onclick=()=>{wis();intake();};
+    document.getElementById('opnieuw').onclick=()=>{
+      /* fix (29-11-2026): bestaand eindtoetsresultaat of certificaat nooit ongemerkt verwijderen */
+      if(((sv.ex&&sv.ex.submitted)||sv.oudCert)&&!confirm('Op dit apparaat staat een eindtoetsresultaat of certificaat van '+sv.profiel.voornaam+' '+sv.profiel.achternaam+'. Als je opnieuw begint, worden dit resultaat en certificaat en alle voortgang verwijderd. Weet je het zeker?'))return;
+      wis();intake();};
     return;
   }
   setScreen(heroScreen({copy:'<p class="kicker">Welkom bij de e-learning</p><h1 class="h-xl">'+esc(D.opleiding)+'</h1><p class="h-sub h-art"><span class="h-art-a">Vuurwerk</span><span class="h-art-w">Wet milieubeheer en vuurwerkregels</span></p><p class="h-praktijk">Herkennen, beoordelen, optreden en vastleggen in de praktijk</p>'
@@ -546,17 +549,26 @@ function hervat(sv){
 }
 function welkom(){
   phase='welkom';save();
+  /* fix P1 (29-11-2026): 'Terug naar start' is alleen navigatie. Is er al voortgang (antwoorden, positie of eindtoets), dan gaat de hoofdknop verder
+     waar de cursist was en wist niets. Alleen zonder voortgang start de knop de e-learning (oude gedrag). */
+  const heeftVoortgang=Object.keys(answers).length>0||!!ex||si>0;
   const stats='<div class="stats"><div class="stat">'+di('lagen')+'<div><div class="n">'+D.aantalOnderwerpen+'</div><div class="l">Hoofdstukken met oefenvragen</div></div></div>'
    +'<div class="stat">'+di('toets')+'<div><div class="n">'+D.eindtoets.length+'</div><div class="l">Vragen in de eindtoets</div></div></div>'
    +'<div class="stat">'+di('certificaat')+'<div><div class="n">'+D.eindtoetsDrempel+'%</div><div class="l">Nodig voor certificaat</div></div></div></div>';
   setScreen(heroScreen({copy:'<span class="pill">'+esc(D.kaderLabel)+'</span><p class="kicker">Welkom bij de e-learning</p><h1 class="h-xl">Welkom, <span class="accent">'+esc(profiel.voornaam)+'</span></h1>'
    +'<p class="h-sub">'+esc(D.opleiding)+'</p>'
    +'<p class="lead">Na deze startpagina lees je eerst ‘Goed om te weten’. Daarna volgen een korte introductie en vijf hoofdstukken met korte theorie en oefenvragen met directe feedback. Daarna los je één praktijkcasus op en maak je een eindtoets over de hele cursus. Haal je die, dan krijg je een certificaat.</p>'
-   +stats+'<div class="hero-acts"><button class="btn btn-primary btn-lg" id="go"><span>Start de e-learning</span>'+pijlR+'</button>'+(oudCert?'<button class="btn btn-ghost" id="oudcert">'+di('certificaat')+'<span>Eerder behaald certificaat</span></button>':'')+'</div>',art:'boa-uitleg',
+   +stats+'<div class="hero-acts"><button class="btn btn-primary btn-lg" id="go"><span>'+(heeftVoortgang?'Verdergaan':'Start de e-learning')+'</span>'+pijlR+'</button>'+(oudCert?'<button class="btn btn-ghost" id="oudcert">'+di('certificaat')+'<span>Eerder behaald certificaat</span></button>':'')+'</div>',art:'boa-uitleg',
    badge:'<div class="float-chip fc2 chip-wet">'+di('wet')+'<span><b>De vier vragen</b><small>bij elke situatie met vuurwerk</small></span></div>'}),{lab:'Stap 2 van 2'});
   {const fig=document.querySelector('.hero-art .art-boa'),cw=document.querySelector('.hero-art .chip-wet');if(fig&&cw){fig.appendChild(cw);fig.classList.add('has-wet');}}
-  document.getElementById('go').onclick=()=>{answers={};ex=null;buildSteps();si=0;phase='leren';render();};
+  document.getElementById('go').onclick=heeftVoortgang?verdergaan:()=>{answers={};ex=null;buildSteps();si=0;phase='leren';render();};
   const oc=document.getElementById('oudcert');if(oc)oc.onclick=()=>certificaat(oudCert.pct,oudCert);
+}
+/* fix P1: verder vanaf de startpagina naar resultaat, lopende eindtoets of lesstap; er wordt niets gewist of opnieuw aangemaakt */
+function verdergaan(){
+  if(ex&&ex.submitted)return exResult();
+  if(ex&&ex.sel&&ex.sel.some(x=>x!==null))return exVraag();
+  buildSteps();phase='leren';render();
 }
 function render(){const st=steps[si];if(!st)return eindtoetsIntro();phase='leren';save();return st.type==='info'?infoScreen():st.type==='page'?pageScreen(st):qScreen(st);}
 function isLaatsteLerenStap(){return si===steps.length-1;}
@@ -653,7 +665,9 @@ function lockAndReveal(st,ans,scroll){
   document.getElementById('fb').innerHTML=feedbackHTML(q,ans);
   balanceerFeedback(qc);
   const act=document.getElementById('act');
-  act.disabled=false;act.innerHTML='<span>'+(last?'Naar de eindtoets':'Volgende vraag')+'</span>'+pijlR;act.onclick=()=>{if(last){eindtoetsIntro();}else{si++;render();}};
+  const naUitslag=!!(ex&&ex.submitted&&ex.pct>=D.eindtoetsDrempel),open=naUitslag?steps.findIndex(st=>st.type==='q'&&answers[key(st)]===undefined):-1; /* fix P2 */
+  act.disabled=false;act.innerHTML='<span>'+(naUitslag?(open<0?'Naar je resultaat':'Volgende open oefenvraag'):(last?'Naar de eindtoets':'Volgende vraag'))+'</span>'+pijlR;
+  act.onclick=naUitslag?()=>{if(open<0){exResult();}else{si=open;render();}}:()=>{if(last){eindtoetsIntro();}else{si++;render();}};
   if(scroll){const fb=document.getElementById('fb');setTimeout(()=>{const r=fb.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)fb.scrollIntoView({behavior:'smooth',block:r.height>innerHeight?'start':'nearest'});},60);}
 }
 /* desktop: kolomverhouding vraag | feedback zo kiezen dat de hoogste kolom zo laag mogelijk is */
@@ -750,6 +764,8 @@ function nieuweEindtoets(){
   for(let p=0;p<N;p++){ex.perm.push(shuffle(4));ex.sel.push(null);}
 }
 function eindtoetsIntro(){
+  /* fix P2 (29-11-2026): een afgeronde eindtoets met voldoende resultaat wordt nooit vervangen door een nieuwe, lege toets */
+  if(ex&&ex.submitted&&ex.pct>=D.eindtoetsDrempel)return exResult();
   phase='eindtoets';
   nieuweEindtoets();save();
   setScreen(heroScreen({copy:'<span class="pill">Eindtoets</span><p class="kicker">'+esc(D.opleiding)+'</p><h1 class="h-xl">Eindtoets</h1>'
@@ -835,7 +851,7 @@ function exResult(){
   if(nbQ.length)nbZet(0,true);
   const c=document.getElementById('cert');if(c)c.onclick=()=>certificaat(ex.pct);
   const her=document.getElementById('her');if(her)her.onclick=()=>{eindtoetsIntro();};
-  const tl=document.getElementById('terugleren');if(tl)tl.onclick=()=>{buildSteps();si=0;phase='leren';render();};
+  const tl=document.getElementById('terugleren');if(tl)tl.onclick=()=>{buildSteps();si=Math.max(0,steps.findIndex(st=>st.type==='q'&&answers[key(st)]===undefined));phase='leren';render();};
   document.getElementById('dash').onclick=()=>{welkom();};
 }
 function certificaat(pct,oud){
