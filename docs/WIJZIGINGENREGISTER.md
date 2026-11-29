@@ -1088,4 +1088,12 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 
 Na controle door ChatGPT op verzoek aangevuld binnen dezelfde PR: bronvermelding Besluit veilige jaarwisseling gespecificeerd als ‘Staatsblad 2026, 168, Nota van toelichting, paragraaf 6.4.2 – Inzet en prioritering’ en ‘Algemene wet bestuursrecht, artikel 5:11 – Toezichthouder’ toegevoegd (beide gecontroleerd: § 6.4.2 bevat de passage over aanwijzing van toezichthouders; art. 5:11 Awb definieert de toezichthouder). Nu vijf bronnen; overige tekst, antwoorden en afbeelding ongewijzigd; alle tests opnieuw uitgevoerd met hetzelfde resultaat.
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Gecontroleerd: ChatGPT heeft PR #202 zelfstandig beoordeeld (inclusief volledige broncodevergelijking en afbeelding) en na de bronaanvullingen akkoord gegeven; de passage over bestuursrechtelijk toezicht versus strafrechtelijke opsporing blijft behouden.
+
+Gemerged: PR #202 op 29 november 2026 na akkoord van Jan (merge-commit `850e8ea5c889d51f033859a4e350d32170fa649e`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+- Live gelijk aan `main` (bytevergelijking `index.html` en `eind-ontheffing-stichting-f2.webp`). Vraag via exacte vraagtekst gevonden: één keer, interne positie 3, juiste antwoordindex 2; alleen `opties[2]`, `uitleg`, `foto` en `fotoAlt` verschillen van de versie vóór de merge; overige 15 vragen identiek; 16 vragen.
+- Live getest met testgegevens: weergave en afbeelding op 1440, 820 en 390 px (volledig zichtbaar, niet uitgerekt, geen horizontaal scrollen; afbeelding laadt als image/webp met `?v=vw261129d`); vraag op wisselende posities en juiste antwoord op wisselende letters bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 2 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg (opsomming, passage toezicht/opsporing en lokale context aanwezig) en vijf bronnen; lopende toets (afgerond 38%) en afgeronde toets (13%) identiek aan de versie vóór de merge; certificaat met volledig testprofiel (18 antwoorden) bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+- Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
