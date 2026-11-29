@@ -1220,3 +1220,34 @@ In de introductie, de hoofdstukken, de theoriepagina’s, de oefenvragen, de ein
 **Certificaten.** Het certificaat toont altijd de actuele peildatum uit de cursusdata. Per certificaat wordt geen peildatum opgeslagen; de datum van behalen wordt ook niet opgeslagen. Na publicatie tonen daarom ook eerder behaalde certificaten (`ex` en `oudCert`) bij opnieuw openen 29 november 2026. De oorspronkelijke peildatum van een eerder certificaat is technisch niet te herleiden. Certificaatnummers, scores en persoonsgegevens blijven ongewijzigd. Dit is aan Jan gerapporteerd vóór de merge.
 
 Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+
+### Juridische afronding – proces-verbaal (feitcodes), ontheffingen, F3-vuurwerk en Sr-links
+
+Datum: 29 november 2026. Aanleiding: definitieve afrondingsopdracht van Jan (punt 2, 3 en 5), met bevindingen P2-2, P3-4 en P3-5 uit de integrale eindcontrole. De eindtoetsvragen, antwoorden, feedback van de eindtoets, afbeeldingen, opslag en techniek zijn niet gewijzigd.
+
+**Proces-verbaal (Praktijk, ‘Wat zet ik in het proces-verbaal?’).**
+- Oude zin: ‘Naar verwachting zijn op 1 december 2026 de feitcodes … bekend.’
+- Nieuwe zin, letterlijk volgens de opdracht: ‘De feitcodes voor het bezit en gebruik van F2- en F3-vuurwerk zijn opgenomen in het Feitenboekje 2026, erratum 1 december 2026. Controleer altijd welke feitcodes op het moment van optreden van toepassing zijn.’
+- Bron toegevoegd: Feitenboekje 2026 – Erratum 4 (erratum 1 december 2026). Gecontroleerd aan het officiële erratum op om.nl, met de kop ‘Erratum 4 – Feitenboekje editie 2026 (erratum 1 december 2026)’, Afdeling C. Milieu: H163a afgesloten; H163c, H163d, H164d, H171a–c en H172 opengesteld; H164a gewijzigd.
+- ‘Goed om te weten’ volgt nu dezelfde schrijfwijze. ‘uitgave 1 december 2026’ en ‘met een uitgave van 1 december 2026’ zijn vervangen door ‘(erratum 1 december 2026)’. De datum van het erratum is geen publicatiedatum. Het bestaande voorbehoud ‘Controleer steeds welke feitcodes op het moment van optreden daadwerkelijk van toepassing zijn’ blijft staan.
+
+**Ontheffingen (hoofdstuk 2, ‘De ontheffing van de burgemeester’, P2-2).**
+- Het blok ‘Wat betekent dit voor jou als boa?’ maakt nu onderscheid tussen opsporing (art. 9.2.2.1a Wm; nagaan of er een geldige ontheffing is), bestuursrechtelijk toezicht op de ontheffingsvoorschriften (alleen met aanwijzing als toezichthouder; boa-bevoegdheden maken je niet automatisch toezichthouder) en taak, lokale context en werkafspraken (die verruimen bevoegdheden niet). Dit sluit aan op eindtoetsvraag 3 en 4.
+- De inleiding van de kaarten zegt niet meer ‘Controleer dan:’, maar ‘Dan gaat het om deze punten:’.
+- Bronnen aangevuld: Wm art. 9.2.2.1a leden 1 en 4; Awb art. 5:11; Besluit veilige jaarwisseling, Stb. 2026, 168, Nota van toelichting § 6.4.2 (gelijk aan de eindtoets).
+
+**F3-vuurwerk (P3-5).**
+- Introductie pagina 4:
+  - In de boa-kolom staat bij ‘Bezit en gebruik van F2 en F3’ nu ‘(bij F3: zie politie)’.
+  - In de politiekolom staat ‘F3-vuurwerk – landelijk uitgangspunt: contact met de politie en overdracht (VNG-handelingskader); controleer de lokale werkafspraken’.
+- Hoofdstuk 1, F3:
+  - ‘Juridisch belangrijk’ noemt naast de opsporingsbevoegdheid het landelijke uitgangspunt: contact met de politie en overdracht.
+  - Het aandachtspunt ‘Politie en lokale afspraken’ zegt niet meer ‘zo nodig contact’, maar: contact en overdracht; een beoordeling door het COV kan alleen de politie aanvragen; lokale werkafspraken verruimen bevoegdheden niet.
+  - VNG-bron gelijkgetrokken met de eindtoets: pagina 2, 4 (§ 2.4), 6, 8 en 9.
+
+**Juridische hyperlinks (P3-4).**
+- Alle 9 links naar het Wetboek van Strafrecht (art. 45, 77e, 300, 302, 350, 424) zijn nu gedateerd op de geldende versie, gelijk aan de andere wetten: `jci1.3:c:BWBR0001854&artikel=…&z=2026-07-01&g=2026-07-01`. Volgens wetten.overheid.nl is de versie ‘Geldend van 01-07-2026 t/m heden’. Voorheen waren ze ongedateerd of gedateerd op 2026-08-01, een datum die geen versiedatum van het Sr is.
+- Gecontroleerd in de gekoppelde Chrome-sessie: art. 302, 350 en 424 openen correct. wetten.overheid.nl reageert in deze sessie wisselend. Soms verschijnt ‘De opgevraagde pagina kon niet worden samengesteld’, soms een doorverwijzing naar de versie van 2012, ook bij een expliciet versiepad. Dat ligt aan de website zelf en niet aan de linkvorm.
+- De nieuwe Awb-link (art. 5:11, versie 10-11-2026) opent correct.
+
+Status: **Pull request aangemaakt** (zie hieronder voor merge en publicatie).
