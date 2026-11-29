@@ -905,4 +905,15 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 - Alleen `index.html` (velden vraag, opties, uitleg, foto, fotoAlt van deze vraag), het nieuwe afbeeldingsbestand en dit register gewijzigd; `app.js`, CSS, overige vragen, score, slaaggrens en opslag ongewijzigd.
 - Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); juiste antwoord correct beoordeeld bij vijf willekeurige antwoordvolgordes; nabespreking bij juist en onjuist antwoord; lopende en afgeronde toets naast `main` gelijk (bewaarde antwoorden, score, afronden); geen scriptfouten.
 
-Status: **Pull request aangemaakt; nog niet gemerged of gepubliceerd** (wacht op beoordeling door Jan).
+Gemerged: PR #188 op 29 november 2026 door Jan via ChatGPT (merge-commit `a6bed85a144be3dfce6893a8a93f564b05032668`).
+
+Live eindcontrole (29 november 2026, testgegevens in schone browsersessies; geen deelnemersgegevens aangeraakt):
+
+- Live `index.html`, de nieuwe afbeelding, `app.js` en `soorten.css` byte-identiek aan `main` @ `a6bed85`; afbeelding geladen als `eind-onbekend-vuurwerk-afstand.webp?v=vw261129b` (1536×1024).
+- Nieuwe vraagstelling, vier antwoorden en afbeelding zichtbaar op 1440, 820 en 390 px; geen horizontaal scrollen, geen scriptfouten.
+- Juiste antwoordindex 0 (‘… en draagt de zaak aan de politie over.’); bij vijf willekeurige antwoordvolgordes (getoond als A of B) opgeslagen als index 0 en goed gerekend. Via de launcher: vijf nieuwe toetsen gestart met de bestaande husselfunctie; telkens alle 16 vragen, deze vraag op wisselende posities en met wisselende antwoordvolgorde. Toets nog steeds 16 vragen, slaaggrens 80%.
+- Nabespreking bij juist en onjuist antwoord: ‘Waarom?’, ‘Meer uitleg’ (VNG-handelingskader, art. 9.2.2.1a Wm, politie/COV, Onthoud) en vier bronnen, waaronder VNG – Handelingskader vuurwerk Boa Domein I, 12 november 2026, pagina 6, 7 en 9.
+- Launcher (ongewijzigd): ‘Open e-learning op groot scherm’ opent de live cursus met deze versie; geen scriptfouten.
+- Lopende toets, afgeronde toets (13%) en geslaagde toets (100%, 16 van 16) live vergeleken met de versie vóór PR #188: fase, bewaarde antwoorden, voortgang, score en herberekende score identiek; lopende toets kan worden afgerond met dezelfde uitkomst.
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
