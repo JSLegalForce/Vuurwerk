@@ -1124,4 +1124,12 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 - Bronnen gecontroleerd: art. 9.2.2.1a leden 1 en 4 Wm; art. 2.3.2a lid 3, onder a, Vuurwerkbesluit (‘uitsluitend tot ontbranding gebracht tussen 31 december 18.00 uur en 1 januari 02.00 uur’); art. 5:11 Awb; Stb. 2026, 168, NvT § 6.4.2 (zie PR #202).
 - Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen); vraag op wisselende posities bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A, B, C en D) opgeslagen als index 3 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en vier bronnen; lopende en afgeronde toets naast `main` identiek; certificaat met volledig testprofiel bij 100% wel en bij 75% niet beschikbaar; launcher opent de live cursus; geen scriptfouten.
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Gecontroleerd: ChatGPT heeft PR #206 zelfstandig beoordeeld en akkoord gegeven. Een voorgestelde aanvullende zin over overtreding van art. 9.2.2.1a lid 1 Wm (en de door Claude gesignaleerde samenhang met art. 18.18 Wm) is op besluit van Jan niet toegevoegd: de feedback sluit in de huidige vorm aan bij het leerdoel.
+
+Gemerged: PR #206 op 29 november 2026 na akkoord van Jan, in ongewijzigde vorm (merge-commit `5389e03823f88c2679a4e3d54185a3211f49a06b`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+- Live gelijk aan `main` (bytevergelijking `index.html`). Vraag via exacte vraagtekst gevonden: één keer, interne positie 4, juiste antwoordindex 3; alleen `uitleg` verschilt van de versie vóór de merge; overige 15 vragen identiek; 16 vragen.
+- Live getest met testgegevens: weergave op 1440, 820 en 390 px zonder horizontaal scrollen; vraag op wisselende posities en juiste antwoord op wisselende letters bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 3 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg en vier bronnen; lopende toets (afgerond 38%) en afgeronde toets (13%) identiek aan de versie vóór de merge; certificaat met volledig testprofiel (18 antwoorden) bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+- Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
