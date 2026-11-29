@@ -881,3 +881,7 @@ Launcher (ongewijzigd): ‘Open e-learning op groot scherm’ opent de live curs
 Overige cursusonderdelen ongewijzigd: PR #183 wijzigde alleen deze pagina in `index.html`, CSS voor `.afs`/`data-page="6.8"`, drie nieuwe fotobestanden en dit register.
 
 Status: **Gemerged en live gecontroleerd op 28 november 2026.**
+
+### Eindtoets – Vraag ‘Je ziet een man F2-vuurwerk uit zijn jaszak halen en afsteken.’ – Toelichting opsporingsfouillering verduidelijkt
+
+Datum: 29 november 2026. Uitsluitend het veld `uitleg` van deze eindtoetsvraag (index 10 in `eindtoets`) is vervangen door de door Jan aangeleverde tekst (art. 18 WED en art. 56, vierde lid, Sv). Vraagtekst, antwoorden, volgorde, juiste antwoord (`juist` = 0), opslagsleutel, scoreberekening, certificaat en `app.js` ongewijzigd; geen migratie of reset. De toelichting wordt alleen in de nabespreking getoond en niet opgeslagen. Gecontroleerd met testgegevens in een aparte browsersessie, nieuwe versie naast `main`: lopende toets (deze vraag als ‘Vraag 2 van 16’) verschijnt gelijk, bewaard antwoord blijft na herladen behouden, toets kan worden afgerond met dezelfde score, afgeronde toets na herladen ongewijzigd; alleen de toelichting in de nabespreking verschilt.
