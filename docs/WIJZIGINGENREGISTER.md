@@ -1067,4 +1067,12 @@ Datum: 29 november 2026. Vraag gevonden via de exacte vraagtekst (komt één kee
 - Bronnen gecontroleerd op wetten.overheid.nl: art. 27 lid 1 Sv (verdachte: redelijk vermoeden van schuld); art. 27a lid 1 Sv (vaststellen identiteit); art. 52 Sv (identiteit vaststellen op de wijze van art. 27a lid 1, eerste volzin, en daartoe staande houden); art. 18 lid 1 WED (inbeslagneming); art. 23 WED (onderzoek vervoermiddelen en lading); art. 24a lid 1 WED (medewerkingsplicht van ‘een ieder’, geen bevoegdheid van de opsporingsambtenaar). In lijn met de bestaande theorie en de andere eindtoetsvraag over art. 24a WED.
 - Getest met testgegevens: weergave op 1440, 820 en 390 px (geen horizontaal scrollen, opsomming leesbaar); vraag op wisselende posities bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A, B, C en D) opgeslagen als index 2 en goed gerekend; nabespreking bij juist en onjuist antwoord met Waarom?, Meer uitleg en zes bronnen; lopende en afgeronde toets naast `main` identiek; certificaat met volledig testprofiel bij 100% wel en bij 75% niet beschikbaar; launcher opent de live cursus; geen scriptfouten.
 
-Status: **Pull request aangemaakt; nog niet gemerged** (eerst controle door ChatGPT).
+Gecontroleerd: ChatGPT heeft PR #200 zelfstandig beoordeeld (inclusief volledige broncodevergelijking) en akkoord gegeven; geen verdere aanpassingen.
+
+Gemerged: PR #200 op 29 november 2026 na akkoord van Jan (merge-commit `d7027580a50f2dc0e6cbb4608c43f6ffc75b3ced`).
+
+Status: **Gemerged en live gecontroleerd op 29 november 2026.**
+
+- Live gelijk aan `main` (bytevergelijking `index.html`). Vraag via exacte vraagtekst gevonden: één keer, interne positie 8, juiste antwoordindex 2; vraagstelling en alle vier antwoorden gelijk aan de versie vóór de merge (alleen `uitleg` verschilt); 16 vragen.
+- Live getest met testgegevens: weergave op 1440, 820 en 390 px zonder horizontaal scrollen; opsomming (vier ‘•’-regels) op alle drie breedtes correct weergegeven; vraag op wisselende posities en juiste antwoord op wisselende letters bij nieuwe toetsen; juiste antwoord bij zeven antwoordvolgordes (A–D) opgeslagen als index 2 en goed gerekend; nabespreking juist/onjuist met Waarom?, Meer uitleg en zes bronnen; lopende toets (afgerond 38%) en afgeronde toets (13%) identiek aan de versie vóór de merge; certificaat met volledig testprofiel (18 antwoorden) bij 100% wel en bij 75% niet beschikbaar; geen scriptfouten.
+- Launcher (ongewijzigd): opent de live cursus met alle 16 vragen, geen scriptfouten.
